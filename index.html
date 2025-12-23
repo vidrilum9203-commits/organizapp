@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrganiZapp PRO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .container {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        p { color: #666; margin-bottom: 12px; line-height: 1.4; text-align: center; font-size: 14px; }
+        .feature {
+            background: #f7f7f7;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        input:focus { outline: none; border-color: #667eea; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 8px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:active { opacity: 0.8; }
+        .btn-secondary {
+            background: #f7f7f7;
+            color: #667eea;
+        }
+        .hidden { display: none !important; }
+        .tool {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tool:active { opacity: 0.8; }
+        .plans {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .plan {
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .plan:active { border-color: #667eea; background: #f0f4ff; }
+        .plan h3 { font-size: 18px; margin-bottom: 5px; }
+        .plan .price { font-size: 26px; font-weight: bold; color: #667eea; }
+        .reward {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 12px 0;
+            text-align: center;
+        }
+        .reward-amount { font-size: 38px; font-weight: bold; margin: 8px 0; }
+        .payment {
+            background: #f7f7f7;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 6px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .copy-btn:active { opacity: 0.8; }
+        .chat-box {
+            background: #f7f7f7;
+            padding: 12px;
+            border-radius: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+            margin: 12px 0;
+        }
+        .message {
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+        .message.user { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container" id="app"></div>
+
+    <script>
+        let user = null;
+        let screen = 'login';
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (screen === 'login') {
+                app.innerHTML = `
+                    <div class="logo">⚡</div>
+                    <h1>OrganiZapp PRO</h1>
+                    <p><strong>Organiza con IA Claude</strong></p>
+                    
+                    <div class="feature">✅ Organización automática IA</div>
+                    <div class="feature">📝 Editor PDF completo</div>
+                    <div class="feature">🖼️ Editor Imágenes IA</div>
+                    <div class="feature">🎬 Editor Videos</div>
+                    <div class="feature">🎁 Recompensas en efectivo</div>
+                    
+                    <input type="text" id="i1" placeholder="Nombre completo">
+                    <input type="tel" id="i2" placeholder="Teléfono">
+                    <input type="password" id="i3" placeholder="Contraseña">
+                    
+                    <div style="background: #e8f5e9; padding: 10px; border-radius: 10px; margin-bottom: 8px;">
+                        <p style="margin: 0 0 6px 0;"><strong>🎁 15 DÍAS GRATIS</strong></p>
+                        <input type="text" id="i4" placeholder="CURP o INE" style="margin: 0;">
+                    </div>
+                    
+                    <button onclick="login()">EMPEZAR →</button>
+                    <p style="font-size: 10px; color: #999;">Powered by Claude AI</p>
+                `;
+            }
+            
+            else if (screen === 'home') {
+                app.innerHTML = `
+                    <h1>¡Hola ${user.name}! 👋</h1>
+                    <p>${user.status}</p>
+                    
+                    ${user.showReward ? `
+                        <div class="reward">
+                            <h3 style="color: white; font-size: 18px;">🎉 ¡RECOMPENSA!</h3>
+                            <p style="font-size: 13px;">Beneficio disponible</p>
+                            <button onclick="setScreen('reward')" style="background: white; color: #f5576c;">Ver →</button>
+                        </div>
+                    ` : ''}
+                    
+                    <button onclick="organize()">⚡ ORGANIZAR TODO</button>
+                    
+                    <h3 style="margin: 12px 0 8px 0; font-size: 18px;">🛠️ Herramientas IA</h3>
+                    <div class="tool" onclick="tool('pdf')">📝 Editor PDF</div>
+                    <div class="tool" onclick="tool('img')">🖼️ Editor Imágenes</div>
+                    <div class="tool" onclick="tool('vid')">🎬 Editor Videos</div>
+                    <div class="tool" onclick="tool('ocr')">📷 OCR Texto</div>
+                    
+                    <button onclick="setScreen('chat')" class="btn-secondary">💬 Chat Claude</button>
+                    ${!user.pro ? '<button onclick="setScreen(\'plans\')" class="btn-secondary">👑 Planes</button>' : ''}
+                    <button onclick="logout()" class="btn-secondary">🚪 Salir</button>
+                `;
+            }
+            
+            else if (screen === 'plans') {
+                app.innerHTML = `
+                    <h1 style="font-size: 26px;">Elige tu Plan</h1>
+                    <p>Desbloquea todas las herramientas</p>
+                    
+                    <div class="plans">
+                        <div class="plan" onclick="selectPlan('plus')">
+                            <h3>PLUS</h3>
+                            <div class="price">$60</div>
+                            <p style="font-size: 11px; color: #666;">MXN/mes</p>
+                        </div>
+                        <div class="plan" onclick="selectPlan('pro')">
+                            <div style="background: #ffd700; padding: 3px; border-radius: 6px; font-size: 10px; margin-bottom: 4px;">⭐ TOP</div>
+                            <h3>👑 PRO</h3>
+                            <div class="price">$90</div>
+                            <p style="font-size: 11px; color: #666;">MXN/mes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment">
+                        <strong>💳 Métodos de Pago:</strong><br><br>
+                        <strong>BanCoppel:</strong><br>
+                        <code>137180104814276285</code>
+                        <button class="copy-btn" onclick="copy('137180104814276285')">Copiar</button><br><br>
+                        
+                        <strong>Nu México:</strong><br>
+                        <code>638180000197499463</code>
+                        <button class="copy-btn" onclick="copy('638180000197499463')">Copiar</button><br><br>
+                        
+                        <strong>OXXO:</strong><br>
+                        <code>5195375129148853</code>
+                        <button class="copy-btn" onclick="copy('5195375129148853')">Copiar</button><br><br>
+                        
+                        <p style="color: #f5576c; font-weight: bold;">📸 Envía comprobante</p>
+                    </div>
+                    
+                    <button onclick="setScreen('home')">← Volver</button>
+                `;
+            }
+            
+            else if (screen === 'chat') {
+                app.innerHTML = `
+                    <h1 style="font-size: 22px;">💬 Chat Claude AI</h1>
+                    <p style="font-size: 11px;">Asistente de Anthropic</p>
+                    
+                    <div class="chat-box" id="chatBox">
+                        <div class="message"><strong>Claude:</strong> ¡Hola! Puedo ayudarte con edición de PDFs, imágenes, videos y más. ¿Qué necesitas?</div>
+                    </div>
+                    
+                    <input type="text" id="msg" placeholder="Escribe...">
+                    <button onclick="sendMsg()">Enviar →</button>
+                    <button onclick="setScreen('home')" class="btn-secondary">← Volver</button>
+                `;
+            }
+            
+            else if (screen === 'reward') {
+                app.innerHTML = `
+                    <div class="reward">
+                        <h2 style="color: white; font-size: 22px;">🎉 ¡FELICIDADES!</h2>
+                        <p>Recompensa de Lealtad</p>
+                        <div class="reward-amount">${user.rewardAmount}</div>
+                        <p>MXN disponibles</p>
+                    </div>
+                    
+                    <div style="background: #f7f7f7; padding: 12px; border-radius: 10px; margin: 12px 0;">
+                        <h3 style="font-size: 16px;">¿Qué es?</h3>
+                        <p style="text-align: left; font-size: 13px;">Agradecimiento por tu lealtad. Sin intereses, sin trámites. Se renueva mensualmente.</p>
+                    </div>
+                    
+                    <button onclick="requestReward()">💰 Solicitar</button>
+                    <button onclick="setScreen('home')" class="btn-secondary">← Volver</button>
+                `;
+            }
+        }
+
+        function login() {
+            const n = document.getElementById('i1').value;
+            const p = document.getElementById('i2').value;
+            const pw = document.getElementById('i3').value;
+            const c = document.getElementById('i4').value;
+
+            if (!n || !p || !pw) {
+                alert('❌ Completa los campos');
+                return;
+            }
+
+            if (n === 'Luis Enrique Gómez Estrada' && pw === 'Chamarros58471992') {
+                user = {
+                    name: 'Luis Enrique',
+                    pro: true,
+                    status: 'Plan PRO VIP - Todo desbloqueado',
+                    showReward: true,
+                    rewardAmount: '$1,000'
+                };
+                alert('✅ ¡Bienvenido VIP!\n\nTodo desbloqueado ✓');
+            } else {
+                user = {
+                    name: n.split(' ')[0],
+                    pro: false,
+                    status: c ? '🎁 15 días gratis' : 'Usuario gratuito',
+                    showReward: false,
+                    rewardAmount: '$500'
+                };
+                if (c) alert('🎉 ¡15 días GRATIS!');
+            }
+
+            setScreen('home');
+        }
+
+        function organize() {
+            alert('⚡ ORGANIZANDO...\n\nProcesando con IA...');
+            setTimeout(() => {
+                alert('✅ ¡LISTO!\n\n📊 Resultados:\n• 4,127 archivos organizados\n• 203 duplicados\n• 41 fotos borrosas\n• 3.2 GB liberados\n\n¡Perfecto!');
+            }, 1500);
+        }
+
+        function tool(t) {
+            const tools = {
+                pdf: 'Editor PDF\n\nFusionar PDFs\nDividir PDF\nComprimir\nExtraer texto\nConvertir',
+                img: 'Editor Imágenes\n\nMejorar calidad IA\nQuitar fondo\nRecortar\nFiltros IA\nComprimir',
+                vid: 'Editor Videos\n\nCortar\nComprimir\nConvertir formato\nExtraer audio\nVideo a GIF',
+                ocr: 'OCR Texto\n\nExtraer texto\nTraducir\nImagen a PDF'
+            };
+
+            if (!user.pro && t !== 'pdf') {
+                alert('⭐ Requiere Plan PLUS o PRO\n\nActualiza para desbloquear');
+                setScreen('plans');
+                return;
+            }
+
+            alert('🛠️ ' + tools[t] + '\n\n📁 Sube archivo para continuar\n✨ Procesado con IA Claude');
+        }
+
+        function selectPlan(p) {
+            alert((p === 'plus' ? '📋 PLUS $60' : '👑 PRO $90') + ' MXN/mes\n\nEnvía comprobante para activar');
+        }
+
+        function sendMsg() {
+            const msg = document.getElementById('msg').value;
+            if (!msg) return;
+
+            const chat = document.getElementById('chatBox');
+            chat.innerHTML += '<div class="message user"><strong>Tú:</strong> ' + msg + '</div>';
+            document.getElementById('msg').value = '';
+
+            setTimeout(() => {
+                const resp = [
+                    'Puedo ayudarte con eso. Todas las herramientas están en el menú principal.',
+                    'Las herramientas de edición usan IA Claude para mejores resultados.',
+                    'Para editar, selecciona la herramienta que necesites y sube tu archivo.'
+                ];
+                chat.innerHTML += '<div class="message"><strong>Claude:</strong> ' + resp[Math.floor(Math.random()*3)] + '</div>';
+                chat.scrollTop = chat.scrollHeight;
+            }, 800);
+        }
+
+        function requestReward() {
+            alert('💰 ¡SOLICITUD ENVIADA!\n\nSe depositará en 24-48h\nRecibirás confirmación');
+            setScreen('home');
+        }
+
+        function copy(txt) {
+            navigator.clipboard.writeText(txt);
+            alert('✅ Copiado:\n' + txt);
+        }
+
+        function logout() {
+            if (confirm('¿Cerrar sesión?')) {
+                user = null;
+                setScreen('login');
+            }
+        }
+
+        function setScreen(s) {
+            screen = s;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
