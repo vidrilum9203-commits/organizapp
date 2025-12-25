@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OrganiZapp PRO</title>
+    <title>OrganiZapp PRO - Organiza y Gana</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
@@ -33,20 +33,22 @@
         }
         h1 {
             text-align: center;
-            font-size: 28px;
+            font-size: 26px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 8px;
         }
-        p { color: #666; margin-bottom: 12px; line-height: 1.4; text-align: center; font-size: 14px; }
+        h2 { font-size: 20px; margin: 15px 0 10px; color: #333; }
+        h3 { font-size: 16px; margin: 12px 0 8px; color: #667eea; }
+        p { color: #666; margin-bottom: 10px; line-height: 1.4; text-align: center; font-size: 13px; }
         .feature {
             background: #f7f7f7;
             padding: 10px;
             border-radius: 10px;
             margin-bottom: 8px;
-            font-size: 13px;
+            font-size: 12px;
         }
         input {
             width: 100%;
@@ -54,38 +56,36 @@
             border: 2px solid #eee;
             border-radius: 10px;
             margin-bottom: 8px;
-            font-size: 15px;
+            font-size: 14px;
         }
         input:focus { outline: none; border-color: #667eea; }
         button {
             width: 100%;
-            padding: 14px;
+            padding: 13px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 10px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
             margin-bottom: 8px;
-            -webkit-tap-highlight-color: transparent;
         }
         button:active { opacity: 0.8; }
-        .btn-secondary {
-            background: #f7f7f7;
-            color: #667eea;
-        }
+        .btn-secondary { background: #f7f7f7; color: #667eea; }
+        .btn-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .btn-warning { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
         .hidden { display: none !important; }
         .tool {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 14px;
+            padding: 12px;
             border-radius: 12px;
             margin-bottom: 8px;
             cursor: pointer;
             text-align: center;
             font-weight: bold;
-            -webkit-tap-highlight-color: transparent;
+            font-size: 14px;
         }
         .tool:active { opacity: 0.8; }
         .plans {
@@ -100,26 +100,26 @@
             border-radius: 12px;
             text-align: center;
             cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
         }
         .plan:active { border-color: #667eea; background: #f0f4ff; }
-        .plan h3 { font-size: 18px; margin-bottom: 5px; }
-        .plan .price { font-size: 26px; font-weight: bold; color: #667eea; }
-        .reward {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            padding: 18px;
+        .plan h3 { font-size: 16px; margin-bottom: 5px; color: #333; }
+        .plan .price { font-size: 24px; font-weight: bold; color: #667eea; }
+        .card {
+            background: #f7f7f7;
+            padding: 12px;
             border-radius: 12px;
-            margin: 12px 0;
-            text-align: center;
+            margin: 10px 0;
+            font-size: 13px;
         }
-        .reward-amount { font-size: 38px; font-weight: bold; margin: 8px 0; }
+        .card-success { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+        .card-warning { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+        .card-info { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
         .payment {
             background: #f7f7f7;
             padding: 12px;
             border-radius: 10px;
-            margin: 12px 0;
-            font-size: 12px;
+            margin: 10px 0;
+            font-size: 11px;
         }
         .copy-btn {
             background: #667eea;
@@ -127,28 +127,80 @@
             padding: 5px 10px;
             border-radius: 6px;
             border: none;
-            font-size: 11px;
+            font-size: 10px;
             cursor: pointer;
             margin-left: 6px;
-            -webkit-tap-highlight-color: transparent;
         }
-        .copy-btn:active { opacity: 0.8; }
-        .chat-box {
-            background: #f7f7f7;
-            padding: 12px;
-            border-radius: 10px;
-            max-height: 250px;
-            overflow-y: auto;
+        .referral-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
             margin: 12px 0;
+            text-align: center;
         }
-        .message {
+        .referral-code {
             background: white;
+            color: #667eea;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .referral-item {
+            background: rgba(255,255,255,0.2);
             padding: 8px;
             border-radius: 8px;
-            margin-bottom: 6px;
-            font-size: 13px;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .message.user { background: #667eea; color: white; }
+        .loan-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 12px 0;
+        }
+        .loan-amount {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .payment-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px;
+            border-radius: 8px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+        .badge {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .badge-success { background: #38ef7d; color: white; }
+        .badge-warning { background: #ffd700; color: #333; }
+        .badge-danger { background: #f5576c; color: white; }
+        .progress-bar {
+            background: #eee;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
     </style>
 </head>
 <body>
@@ -157,6 +209,13 @@
     <script>
         let user = null;
         let screen = 'login';
+        let loan = null;
+
+        function generateCode(name) {
+            const year = new Date().getFullYear();
+            const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+            return name.substring(0, 4).toUpperCase() + '-' + year + '-' + random;
+        }
 
         function render() {
             const app = document.getElementById('app');
@@ -165,13 +224,12 @@
                 app.innerHTML = `
                     <div class="logo">⚡</div>
                     <h1>OrganiZapp PRO</h1>
-                    <p><strong>Organiza con IA Claude</strong></p>
+                    <p><strong>Organiza + Edita + Gana Dinero</strong></p>
                     
-                    <div class="feature">✅ Organización automática IA</div>
-                    <div class="feature">📝 Editor PDF completo</div>
-                    <div class="feature">🖼️ Editor Imágenes IA</div>
-                    <div class="feature">🎬 Editor Videos</div>
-                    <div class="feature">🎁 Recompensas en efectivo</div>
+                    <div class="feature">✅ Organización automática con IA Claude</div>
+                    <div class="feature">📝 Editor PDF • 🖼️ Imágenes • 🎬 Videos</div>
+                    <div class="feature">💰 Préstamos sin intereses (0%)</div>
+                    <div class="feature">🎁 Bonos por referir amigos</div>
                     
                     <input type="text" id="i1" placeholder="Nombre completo">
                     <input type="tel" id="i2" placeholder="Teléfono">
@@ -179,57 +237,213 @@
                     
                     <div style="background: #e8f5e9; padding: 10px; border-radius: 10px; margin-bottom: 8px;">
                         <p style="margin: 0 0 6px 0;"><strong>🎁 15 DÍAS GRATIS</strong></p>
-                        <input type="text" id="i4" placeholder="CURP o INE" style="margin: 0;">
+                        <input type="text" id="i4" placeholder="CURP o INE (opcional)" style="margin: 0;">
                     </div>
                     
-                    <button onclick="login()">EMPEZAR →</button>
-                    <p style="font-size: 10px; color: #999;">Powered by Claude AI</p>
+                    <button onclick="login()">EMPEZAR AHORA →</button>
+                    <p style="font-size: 10px; color: #999;">Powered by Claude AI • Anthropic</p>
                 `;
             }
             
             else if (screen === 'home') {
+                const canLoan = user.monthsPaid >= 3 && user.activeReferrals >= 1;
+                const hasActiveLoan = loan && loan.paymentsLeft > 0;
+                
                 app.innerHTML = `
                     <h1>¡Hola ${user.name}! 👋</h1>
-                    <p>${user.status}</p>
+                    <p style="font-size: 12px;">${user.status}</p>
                     
-                    ${user.showReward ? `
-                        <div class="reward">
-                            <h3 style="color: white; font-size: 18px;">🎉 ¡RECOMPENSA!</h3>
-                            <p style="font-size: 13px;">Beneficio disponible</p>
-                            <button onclick="setScreen('reward')" style="background: white; color: #f5576c;">Ver →</button>
+                    ${canLoan && !hasActiveLoan ? `
+                        <div class="card-success" style="padding: 15px; border-radius: 15px; margin: 12px 0; text-align: center;">
+                            <h3 style="color: #11998e; margin-bottom: 8px;">💰 ¡PRÉSTAMO DISPONIBLE!</h3>
+                            <p style="color: #11998e; margin-bottom: 10px; font-size: 12px;">Sin intereses • Sin trámites</p>
+                            <button onclick="setScreen('loan')" class="btn-success">Ver Mi Préstamo →</button>
+                        </div>
+                    ` : ''}
+                    
+                    ${hasActiveLoan ? `
+                        <div class="loan-box">
+                            <h3 style="color: white; font-size: 14px;">💰 Préstamo Activo</h3>
+                            <div class="loan-amount">$${loan.amount.toLocaleString()} MXN</div>
+                            <div class="progress-bar" style="background: rgba(255,255,255,0.3);">
+                                <div class="progress-fill" style="width: ${(4-loan.paymentsLeft)*25}%; background: white;"></div>
+                            </div>
+                            <p style="font-size: 12px; margin: 8px 0;">Pagos: ${4-loan.paymentsLeft}/4 completados</p>
+                            <button onclick="setScreen('loan')" style="background: white; color: #f5576c;">Ver Detalles →</button>
                         </div>
                     ` : ''}
                     
                     <button onclick="organize()">⚡ ORGANIZAR TODO</button>
                     
-                    <h3 style="margin: 12px 0 8px 0; font-size: 18px;">🛠️ Herramientas IA</h3>
+                    <h3 style="margin: 12px 0 8px 0; font-size: 16px;">🛠️ Herramientas IA</h3>
                     <div class="tool" onclick="tool('pdf')">📝 Editor PDF</div>
                     <div class="tool" onclick="tool('img')">🖼️ Editor Imágenes</div>
                     <div class="tool" onclick="tool('vid')">🎬 Editor Videos</div>
                     <div class="tool" onclick="tool('ocr')">📷 OCR Texto</div>
                     
-                    <button onclick="setScreen('chat')" class="btn-secondary">💬 Chat Claude</button>
-                    ${!user.pro ? '<button onclick="setScreen(\'plans\')" class="btn-secondary">👑 Planes</button>' : ''}
+                    <button onclick="setScreen('referrals')" class="btn-secondary">
+                        🎁 Mis Referidos (${user.activeReferrals})
+                    </button>
+                    
+                    ${!user.pro ? '<button onclick="setScreen(\'plans\')" class="btn-secondary">👑 Ver Planes</button>' : ''}
                     <button onclick="logout()" class="btn-secondary">🚪 Salir</button>
+                `;
+            }
+            
+            else if (screen === 'loan') {
+                const canRequest = user.monthsPaid >= 3 && user.activeReferrals >= 1 && (!loan || loan.paymentsLeft === 0);
+                const amount = user.plan === 'pro' ? 1000 : 500;
+                const payment = amount / 4;
+                
+                app.innerHTML = `
+                    <h1>💰 Préstamo Amigo</h1>
+                    <p>Sin intereses • Sin trámites • Sin buró</p>
+                    
+                    ${canRequest ? `
+                        <div class="loan-box">
+                            <h2 style="color: white; font-size: 20px;">¡Préstamo Disponible!</h2>
+                            <div class="loan-amount">$${amount.toLocaleString()} MXN</div>
+                            
+                            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; margin: 10px 0; font-size: 12px;">
+                                <p><strong>✅ 0% intereses</strong> - Solo devuelves $${amount.toLocaleString()}</p>
+                                <p><strong>✅ 4 pagos quincenales</strong> de $${payment} MXN</p>
+                                <p><strong>✅ Renovable</strong> al liquidar</p>
+                                <p><strong>✅ Crece con tu lealtad</strong></p>
+                            </div>
+                            
+                            <button onclick="requestLoan()" style="background: white; color: #f5576c; font-size: 16px;">
+                                💰 Solicitar $${amount.toLocaleString()} Ahora
+                            </button>
+                        </div>
+                    ` : loan && loan.paymentsLeft > 0 ? `
+                        <div class="loan-box">
+                            <h2 style="color: white; font-size: 18px;">Préstamo Activo</h2>
+                            <div class="loan-amount">$${loan.amount.toLocaleString()} MXN</div>
+                            <p style="font-size: 12px;">Recibido: ${loan.date}</p>
+                            
+                            <div style="margin: 15px 0;">
+                                <h3 style="color: white; font-size: 14px; margin-bottom: 8px;">PAGOS:</h3>
+                                ${[1,2,3,4].map(i => {
+                                    const paid = i <= (4 - loan.paymentsLeft);
+                                    return `
+                                        <div class="payment-item">
+                                            <span>${paid ? '✅' : '⏳'} Pago ${i}: $${payment} MXN</span>
+                                            <span class="badge ${paid ? 'badge-success' : 'badge-warning'}">${paid ? 'PAGADO' : 'Pendiente'}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                            
+                            <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 10px; font-size: 11px;">
+                                <p><strong>Próximo pago:</strong> Se descuenta automáticamente</p>
+                                <p><strong>Al liquidar:</strong> Nuevo préstamo disponible</p>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="card-warning">
+                            <h3 style="color: #f5576c;">⏳ Aún no calificas</h3>
+                            <p style="color: #333; text-align: left; font-size: 12px;">
+                                <strong>Requisitos:</strong><br>
+                                • 3 meses activo: ${user.monthsPaid}/3 ✓<br>
+                                • 1 referido activo: ${user.activeReferrals}/1 ${user.activeReferrals >= 1 ? '✓' : '✗'}
+                            </p>
+                            ${user.activeReferrals < 1 ? '<button onclick="setScreen(\'referrals\')" class="btn-warning">Invitar Amigos</button>' : ''}
+                        </div>
+                    `}
+                    
+                    <div class="card">
+                        <h3>¿Cómo funciona?</h3>
+                        <p style="text-align: left; font-size: 11px;">
+                            1. Recibes el dinero en tu cuenta<br>
+                            2. Se descuenta automáticamente en 4 quincenas<br>
+                            3. Al liquidar: Nuevo préstamo disponible<br>
+                            4. Aumenta con tu lealtad: $${amount} → $${amount*1.5} → $${amount*2}
+                        </p>
+                    </div>
+                    
+                    <button onclick="setScreen('home')">← Volver</button>
+                `;
+            }
+            
+            else if (screen === 'referrals') {
+                const bonusReady = user.activeReferrals >= 3;
+                const bonusAmount = user.plan === 'pro' ? 500 : 300;
+                
+                app.innerHTML = `
+                    <div class="referral-box">
+                        <h2 style="color: white; font-size: 20px;">🎁 Mis Referidos</h2>
+                        <p style="font-size: 12px;">Comparte y gana</p>
+                        
+                        <div class="referral-code">
+                            ${user.referralCode}
+                        </div>
+                        
+                        <button onclick="copyCode()" style="background: white; color: #667eea; margin: 5px 0;">
+                            📋 Copiar Código
+                        </button>
+                        <button onclick="shareCode()" style="background: rgba(255,255,255,0.3); color: white;">
+                            📤 Compartir por WhatsApp
+                        </button>
+                    </div>
+                    
+                    ${bonusReady ? `
+                        <div class="card-success">
+                            <h3 style="color: #11998e;">🎉 ¡Bono Disponible!</h3>
+                            <p style="color: #11998e; font-size: 20px; font-weight: bold;">$${bonusAmount} MXN + 1 mes gratis</p>
+                            <button onclick="claimBonus()" class="btn-success">Reclamar Bono</button>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="card">
+                        <h3>Progreso de Referidos</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(user.activeReferrals/3)*100}%"></div>
+                        </div>
+                        <p style="font-size: 12px;"><strong>${user.activeReferrals}/3</strong> referidos activos</p>
+                        <p style="font-size: 11px; color: #999;">Faltan ${Math.max(0, 3-user.activeReferrals)} para bono</p>
+                    </div>
+                    
+                    <h3>Referidos Activos (${user.activeReferrals}):</h3>
+                    ${user.referralsList.length > 0 ? user.referralsList.map(r => `
+                        <div class="referral-item">
+                            <span>👤 ${r.name}</span>
+                            <span class="badge ${r.active ? 'badge-success' : 'badge-warning'}">
+                                ${r.active ? '💰 Pagando' : '⏳ Pendiente'}
+                            </span>
+                        </div>
+                    `).join('') : '<p style="font-size: 12px; color: #999;">Aún no tienes referidos</p>'}
+                    
+                    <div class="card-info">
+                        <h3 style="color: #667eea;">🎁 Recompensas</h3>
+                        <p style="text-align: left; font-size: 11px; color: #333;">
+                            • 3 referidos: $${bonusAmount} + 1 mes gratis<br>
+                            • 5 referidos: $${user.plan==='pro'?1200:800} + 2 meses<br>
+                            • 10 referidos: $${user.plan==='pro'?3000:2000} + 3 meses
+                        </p>
+                    </div>
+                    
+                    <button onclick="setScreen('home')">← Volver</button>
                 `;
             }
             
             else if (screen === 'plans') {
                 app.innerHTML = `
-                    <h1 style="font-size: 26px;">Elige tu Plan</h1>
-                    <p>Desbloquea todas las herramientas</p>
+                    <h1>Elige tu Plan</h1>
+                    <p>Todas las herramientas + Préstamos + Bonos</p>
                     
                     <div class="plans">
                         <div class="plan" onclick="selectPlan('plus')">
                             <h3>PLUS</h3>
                             <div class="price">$60</div>
-                            <p style="font-size: 11px; color: #666;">MXN/mes</p>
+                            <p style="font-size: 10px; color: #666;">MXN/mes</p>
+                            <p style="font-size: 10px; margin-top: 5px;">Préstamos: $500</p>
                         </div>
                         <div class="plan" onclick="selectPlan('pro')">
-                            <div style="background: #ffd700; padding: 3px; border-radius: 6px; font-size: 10px; margin-bottom: 4px;">⭐ TOP</div>
+                            <div style="background: #ffd700; padding: 3px; border-radius: 6px; font-size: 9px; margin-bottom: 4px;">⭐ MEJOR</div>
                             <h3>👑 PRO</h3>
                             <div class="price">$90</div>
-                            <p style="font-size: 11px; color: #666;">MXN/mes</p>
+                            <p style="font-size: 10px; color: #666;">MXN/mes</p>
+                            <p style="font-size: 10px; margin-top: 5px;">Préstamos: $1,000</p>
                         </div>
                     </div>
                     
@@ -247,44 +461,10 @@
                         <code>5195375129148853</code>
                         <button class="copy-btn" onclick="copy('5195375129148853')">Copiar</button><br><br>
                         
-                        <p style="color: #f5576c; font-weight: bold;">📸 Envía comprobante</p>
+                        <p style="color: #f5576c; font-weight: bold; font-size: 11px;">📸 Envía comprobante para activar</p>
                     </div>
                     
                     <button onclick="setScreen('home')">← Volver</button>
-                `;
-            }
-            
-            else if (screen === 'chat') {
-                app.innerHTML = `
-                    <h1 style="font-size: 22px;">💬 Chat Claude AI</h1>
-                    <p style="font-size: 11px;">Asistente de Anthropic</p>
-                    
-                    <div class="chat-box" id="chatBox">
-                        <div class="message"><strong>Claude:</strong> ¡Hola! Puedo ayudarte con edición de PDFs, imágenes, videos y más. ¿Qué necesitas?</div>
-                    </div>
-                    
-                    <input type="text" id="msg" placeholder="Escribe...">
-                    <button onclick="sendMsg()">Enviar →</button>
-                    <button onclick="setScreen('home')" class="btn-secondary">← Volver</button>
-                `;
-            }
-            
-            else if (screen === 'reward') {
-                app.innerHTML = `
-                    <div class="reward">
-                        <h2 style="color: white; font-size: 22px;">🎉 ¡FELICIDADES!</h2>
-                        <p>Recompensa de Lealtad</p>
-                        <div class="reward-amount">${user.rewardAmount}</div>
-                        <p>MXN disponibles</p>
-                    </div>
-                    
-                    <div style="background: #f7f7f7; padding: 12px; border-radius: 10px; margin: 12px 0;">
-                        <h3 style="font-size: 16px;">¿Qué es?</h3>
-                        <p style="text-align: left; font-size: 13px;">Agradecimiento por tu lealtad. Sin intereses, sin trámites. Se renueva mensualmente.</p>
-                    </div>
-                    
-                    <button onclick="requestReward()">💰 Solicitar</button>
-                    <button onclick="setScreen('home')" class="btn-secondary">← Volver</button>
                 `;
             }
         }
@@ -304,18 +484,27 @@
                 user = {
                     name: 'Luis Enrique',
                     pro: true,
+                    plan: 'pro',
                     status: 'Plan PRO VIP - Todo desbloqueado',
-                    showReward: true,
-                    rewardAmount: '$1,000'
+                    monthsPaid: 3,
+                    referralCode: 'LUIS-VIP-2024',
+                    activeReferrals: 2,
+                    referralsList: [
+                        {name: 'Juan Pérez', active: true},
+                        {name: 'María López', active: true}
+                    ]
                 };
-                alert('✅ ¡Bienvenido VIP!\n\nTodo desbloqueado ✓');
+                alert('✅ ¡Bienvenido VIP!\n\nTodo desbloqueado\nPréstamo disponible');
             } else {
                 user = {
                     name: n.split(' ')[0],
                     pro: false,
+                    plan: c ? 'plus' : null,
                     status: c ? '🎁 15 días gratis' : 'Usuario gratuito',
-                    showReward: false,
-                    rewardAmount: '$500'
+                    monthsPaid: 0,
+                    referralCode: generateCode(n),
+                    activeReferrals: 0,
+                    referralsList: []
                 };
                 if (c) alert('🎉 ¡15 días GRATIS!');
             }
@@ -326,53 +515,68 @@
         function organize() {
             alert('⚡ ORGANIZANDO...\n\nProcesando con IA...');
             setTimeout(() => {
-                alert('✅ ¡LISTO!\n\n📊 Resultados:\n• 4,127 archivos organizados\n• 203 duplicados\n• 41 fotos borrosas\n• 3.2 GB liberados\n\n¡Perfecto!');
+                alert('✅ ¡LISTO!\n\n📊 Resultados:\n• 4,127 archivos organizados\n• 203 duplicados\n• 41 fotos borrosas\n• 3.2 GB liberados');
             }, 1500);
         }
 
         function tool(t) {
             const tools = {
-                pdf: 'Editor PDF\n\nFusionar PDFs\nDividir PDF\nComprimir\nExtraer texto\nConvertir',
-                img: 'Editor Imágenes\n\nMejorar calidad IA\nQuitar fondo\nRecortar\nFiltros IA\nComprimir',
-                vid: 'Editor Videos\n\nCortar\nComprimir\nConvertir formato\nExtraer audio\nVideo a GIF',
-                ocr: 'OCR Texto\n\nExtraer texto\nTraducir\nImagen a PDF'
+                pdf: 'Editor PDF\n\nFusionar\nDividir\nComprimir\nExtraer texto',
+                img: 'Editor Imágenes\n\nMejorar IA\nQuitar fondo\nFiltros',
+                vid: 'Editor Videos\n\nCortar\nComprimir\nConvertir',
+                ocr: 'OCR\n\nExtraer texto\nTraducir'
             };
 
             if (!user.pro && t !== 'pdf') {
-                alert('⭐ Requiere Plan PLUS o PRO\n\nActualiza para desbloquear');
+                alert('⭐ Requiere Plan PLUS o PRO');
                 setScreen('plans');
                 return;
             }
 
-            alert('🛠️ ' + tools[t] + '\n\n📁 Sube archivo para continuar\n✨ Procesado con IA Claude');
+            alert('🛠️ ' + tools[t] + '\n\n✨ Procesado con IA Claude');
+        }
+
+        function requestLoan() {
+            const amount = user.plan === 'pro' ? 1000 : 500;
+            loan = {
+                amount: amount,
+                paymentsLeft: 4,
+                date: new Date().toLocaleDateString('es-MX')
+            };
+            alert('💰 ¡PRÉSTAMO APROBADO!\n\n$' + amount.toLocaleString() + ' MXN\n\nSe depositará en 24-48 horas en tu cuenta registrada.\n\n✅ Sin intereses\n✅ 4 pagos quincenales');
+            render();
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(user.referralCode);
+            alert('✅ Código copiado:\n' + user.referralCode + '\n\n¡Compártelo con tus amigos!');
+        }
+
+        function shareCode() {
+            const text = `🔥 ¡Organiza tu celular con IA y gana dinero!
+
+OrganiZapp PRO:
+✅ Organización automática
+✅ Editor PDF, imágenes, videos
+💰 Préstamos sin intereses
+🎁 Bonos por referir
+
+Usa mi código: ${user.referralCode}
+
+Descarga: https://vidrilum9203-commits.github.io/organizapp`;
+            
+            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        function claimBonus() {
+            const amount = user.plan === 'pro' ? 500 : 300;
+            alert('🎉 ¡BONO RECLAMADO!\n\n$' + amount + ' MXN + 1 mes gratis\n\nSe depositará en 24-48 horas');
+            user.activeReferrals = 0;
+            render();
         }
 
         function selectPlan(p) {
             alert((p === 'plus' ? '📋 PLUS $60' : '👑 PRO $90') + ' MXN/mes\n\nEnvía comprobante para activar');
-        }
-
-        function sendMsg() {
-            const msg = document.getElementById('msg').value;
-            if (!msg) return;
-
-            const chat = document.getElementById('chatBox');
-            chat.innerHTML += '<div class="message user"><strong>Tú:</strong> ' + msg + '</div>';
-            document.getElementById('msg').value = '';
-
-            setTimeout(() => {
-                const resp = [
-                    'Puedo ayudarte con eso. Todas las herramientas están en el menú principal.',
-                    'Las herramientas de edición usan IA Claude para mejores resultados.',
-                    'Para editar, selecciona la herramienta que necesites y sube tu archivo.'
-                ];
-                chat.innerHTML += '<div class="message"><strong>Claude:</strong> ' + resp[Math.floor(Math.random()*3)] + '</div>';
-                chat.scrollTop = chat.scrollHeight;
-            }, 800);
-        }
-
-        function requestReward() {
-            alert('💰 ¡SOLICITUD ENVIADA!\n\nSe depositará en 24-48h\nRecibirás confirmación');
-            setScreen('home');
         }
 
         function copy(txt) {
@@ -383,6 +587,7 @@
         function logout() {
             if (confirm('¿Cerrar sesión?')) {
                 user = null;
+                loan = null;
                 setScreen('login');
             }
         }
